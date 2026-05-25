@@ -1,0 +1,78 @@
+There were 14 warnings (use warnings() to see them)
+[1/6] Loading Lambrechts AllSamples (~9 GB decompressed) ...
+  loaded in 12.5 s — log2cpm: 22180x52698, dbCluster freqs:
+
+Alveolar   B_cell       EC      Epi    Fibro  Myeloid   T_cell    tumor 
+    1710     5603     1592      214     1465     9756    24911     7447 
+[2/6] Loading LINCS TCS + Maynard ranks (comparison anchor) ...
+[3/6] Mapping Ensembl → HGNC + intersecting with L1000 ...
+  log2cpm rows mapped to HGNC: 22180 / 22180 (NA: 0)
+L1000 gene overlap: 958 / 961 landmark genes (missing 3)
+  expr_l1000: 958 L1000 genes × 52698 cells
+[4/6] Defining reference (Alveolar+Epi) + test (tumor) ...
+  reference (Alveolar+Epi): 1924
+  test (tumor):              7447
+state
+    other       ref tumor_all 
+    43327      1924      7447 
+           used  (Mb) gc trigger    (Mb) limit (Mb)   max used    (Mb)
+Ncells  9492404 507.0   17237121   920.6         NA   13492101   720.6
+Vcells 79226538 604.5 3386959473 25840.5      98304 3890903526 29685.3
+[5/6] Stage A.1 — disease signatures (tumor vs non-malig epi) ...
+  states with signatures: 1
+state
+      ref tumor_all 
+     1924      7447 
+[6/6] Stage A.3+A.4 — state reversal + first-line ranking ...
+
+=== S4 Acceptance: Spearman ρ across cohorts ===
+  Common compounds: 1679
+  ρ all (1679 compounds):       0.514
+  ρ Maynard top-50 (50):       0.422
+  ρ Maynard top-100 (100):      0.414
+
+EGFR TKI ranks in Lambrechts (total 1679 compounds):
+        compound reversal_score
+1555  trametinib     0.29166470
+377  cobimetinib     0.24440526
+547    erlotinib     0.07344038
+40      afatinib     0.05015331
+654    gefitinib     0.04332420
+
+Maynard top-10 first-line and their Lambrechts ranks:
+     maynard_top maynard_score lamb_rank lamb_score
+1       A-443654     0.1579848       107 0.12070826
+2        WZ-3105     0.1371616        59 0.17183863
+3     bortezomib     0.1320670        27 0.20660308
+4    GSK-2110183     0.1308169        39 0.19586985
+5         MG-132     0.1249534        19 0.21581510
+6  trovafloxacin     0.1102758       283 0.05797799
+7      celastrol     0.1096915       601 0.01687115
+8         YM-155     0.1084764        83 0.14735909
+9         JNK-9L     0.1077748       261 0.06180175
+10  mocetinostat     0.1074718        58 0.17226285
+
+# Cross-cohort validation — Lambrechts 2018 (S4)
+
+## Cohort
+- Reference: 1924 non-malignant lung epithelial (Alveolar + Epi from Lambrechts)
+- Test: 7447 tumor cells (treatment-naive LUAD + LUSC)
+- L1000 overlap (Ensembl→HGNC mapped): 958 / 961 landmark genes
+
+## S4 acceptance — Spearman ρ Maynard ↔ Lambrechts first-line ranks
+| Scope | Compounds | Spearman ρ |
+|---|---|---|
+| All compounds | 1679 | **0.514** |
+| Maynard top-50 | 50 | **0.422** |
+| Maynard top-100 | 100 | **0.414** |
+
+Threshold S4: ρ ≥ 0.5 on top-50 → ❌ FAIL
+
+## EGFR TKI ranks in Lambrechts
+- trametinib: rank 3 in Lambrechts
+- cobimetinib: rank 13 in Lambrechts
+- erlotinib: rank 216 in Lambrechts
+- afatinib: rank 324 in Lambrechts
+- gefitinib: rank 375 in Lambrechts
+
+Outputs: `experiments/cross_cohort_lambrechts/outputs/`

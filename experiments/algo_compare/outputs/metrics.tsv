@@ -1,0 +1,8 @@
+metric	scFOCAL_original	scFOCAL_R
+precision@30 overall (curated EGFR-i partners as p2)	3/30 (10%)	1/30 (3%)
+precision@30 EGFR-TKI-anchored	6/30 (20%)	7/30 (23%)
+Cohen's kappa overall top-30	-1.000	—
+Cohen's kappa EGFR-TKI-anchored top-30	-0.600	—
+overlap |top30 ∩ top30| overall	0	—
+overlap |top30 ∩ top30| EGFR-TKI-anchored	12	—
+fraction top-30 with EGFR-TKI as p1	0%	0%

@@ -1,0 +1,66 @@
+There were 14 warnings (use warnings() to see them)
+[1/6] Loading Maynard NI04 tumor object ...
+  cells=3754  genes=26485
+[2/6] Loading LINCS L1000 TCS bundle ...
+  compounds=1679  landmark genes=960
+[3/6] EGFR-mut tumor cells: 2102  | non-EGFR (ref pool): 1652
+L1000 gene overlap: 960 / 961 landmark genes (missing 1)
+  expr_l1000 dims: 960 genes x 3754 cells
+[4/6] Stage A.1 — disease signatures per Seurat cluster ...
+  states with signatures: 15
+ c0 c10 c11 c12 c13 c14 c15 c17  c2  c3  c4  c5  c7  c8  c9 
+872   1  91  81  90 100  17  17  20 294   2 224   1 177 115 
+[5/6] Stage A.2 — cell × compound Spearman connectivity ...
+  connectivity dim: 2102 cells x 1679 compounds
+[6/6] Stage A.3+A.4 — state reversal + patient-level rank ...
+  Top 10 first-line candidates:
+               compound reversal_score
+806          KIN001-043     0.06160564
+740            imiloxan     0.06130388
+6    2-methoxyestradiol     0.05919339
+514         efatutazone     0.05909360
+1408       sotrastaurin     0.05727805
+726          ICI-162846     0.05333925
+1342            rucinol     0.05137850
+1435      SYK-inhibitor     0.04984146
+885          lorcaserin     0.04863435
+344          cinepazide     0.04831528
+
+Stage B+C — top 20 p1 → residual + second drug scoring ...
+
+Top 10 combinations (Stage A+B+C):
+           p1            p2 r_patient_p1 r_residual_p2  redundancy n_residual
+1  KIN001-043      GDC-0980   0.06160564     0.2086940 -0.36778901       1573
+2  KIN001-043  temsirolimus   0.06160564     0.1916575 -0.39774958       1573
+3  KIN001-043     taselisib   0.06160564     0.1969123 -0.34352427       1573
+4    imiloxan   finasteride   0.06130388     0.1847671 -0.34122213       1573
+5  KIN001-043    voxtalisib   0.06160564     0.1957518 -0.30961278       1573
+6  KIN001-043   deforolimus   0.06160564     0.1502651 -0.39453606       1573
+7  KIN001-043        PI-103   0.06160564     0.1826967 -0.32883292       1573
+8    imiloxan pentobarbital   0.06130388     0.2416126 -0.18718597       1573
+9    imiloxan    bruceantin   0.06130388     0.2830626 -0.09975726       1573
+10 KIN001-043   GSK-2126458   0.06160564     0.1782543 -0.30787789       1573
+   residual_top_state     score
+1                  c0 0.4541941
+2                  c0 0.4521380
+3                  c0 0.4302800
+4                  c0 0.4166821
+5                  c0 0.4121638
+6                  c0 0.4091387
+7                  c0 0.4087188
+8                  c0 0.3965095
+9                  c0 0.3942451
+10                 c0 0.3937989
+
+# scFOCAL-R baseline on Maynard 2020 (EGFR-mut subset)
+
+- Cohort: 2102 EGFR-mut tumor cells (16 patients) vs 1652 non-EGFR reference cells
+- L1000 landmark gene overlap: 960 / 961
+- States: c0, c10, c11, c12, c13, c14, c15, c17, c2, c3, c4, c5, c7, c8, c9 (sizes: 872, 1, 91, 81, 90, 100, 17, 17, 20, 294, 2, 224, 1, 177, 115)
+- Stage A: top first-line candidate = **KIN001-043** (score 0.0616)
+- Stage B+C: 33545 combinations scored; top = **KIN001-043 + GDC-0980** (composite 0.4542, residual=1573 cells)
+
+Output files under `experiments/baseline_maynard/outputs/`.
+
+
+All outputs saved to: experiments/baseline_maynard/outputs

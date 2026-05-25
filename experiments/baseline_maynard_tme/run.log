@@ -1,0 +1,121 @@
+There were 14 warnings (use warnings() to see them)
+[1/7] Loading Maynard IM06 (all 23,261 cells, ~6.7 GB) ...
+  cells=23261  genes=26485
+[2/7] Loading LINCS L1000 TCS bundle ...
+  compounds=1679  landmark genes=960
+[3/7] Reference (non-malignant lung epi): 1359 cells (216, 926, 19, 43, 155)
+       Test (EGFR-mut tumor): 2102 cells
+       Working set: 3461 cells (ref + EGFR test only)
+L1000 gene overlap: 960 / 961 landmark genes (missing 1)
+       expr_l1000: 960 L1000 genes x 3461 cells
+[4/7] Stage A.1 — disease signatures (vs non-malignant lung epi) ...
+  states with signatures: 7
+state
+ c11  c16  c18  c19  c22   c5   c8  ref 
+   6  474   21    6    1  643  951 1359 
+
+Sig of largest EGFR cluster (c8) — sanity check:
+  Top 10 UP genes:
+  SCCPDH   IGFBP3    BACE2      DLD     FHL2    ITFG1      BID  PLA2G4A 
+6.524115 6.299327 6.112680 4.917101 4.843244 4.823403 4.778551 4.736505 
+    PPIC  ALDH7A1 
+4.712221 4.690144 
+  Top 10 DOWN genes:
+    CIRBP   DNAJC15     DUSP6      IER3   GADD45B     ADRB2     CCND1       ID2 
+-1.483964 -1.907289 -2.086535 -2.261739 -2.388191 -2.428739 -2.498952 -3.759807 
+      FOS      EGR1 
+-3.802233 -3.835629 
+
+[5/7] Stage A.2 — cell × compound connectivity ...
+  connectivity dim: 2102 cells x 1679 compounds
+[6/7] Stage A.3+A.4 — state reversal + first-line ranking ...
+
+EGFR pathway inhibitor first-line ranks (out of 1679 compounds):
+        compound reversal_score
+1555  trametinib    0.043868988
+40      afatinib    0.036100029
+377  cobimetinib    0.012201260
+547    erlotinib    0.006976538
+654    gefitinib    0.004000610
+
+Top 15 first-line candidates:
+          compound reversal_score
+11        A-443654      0.1579848
+1639       WZ-3105      0.1371616
+245     bortezomib      0.1320670
+682    GSK-2110183      0.1308169
+972         MG-132      0.1249534
+1581 trovafloxacin      0.1102758
+307      celastrol      0.1096915
+1654        YM-155      0.1084764
+784         JNK-9L      0.1077748
+1008  mocetinostat      0.1074718
+316      CGP-60474      0.1055863
+993   mitoxantrone      0.1027212
+822     lacidipine      0.1024653
+1626    voxtalisib      0.1013609
+1226    prednisone      0.1010306
+
+[7/7] Stage B+C — top-M1 p1 → residual + second drug scoring ...
+  p1 candidates (forced EGFR TKIs + top algo): gefitinib, afatinib, erlotinib, trametinib, cobimetinib, A-443654, WZ-3105, bortezomib, GSK-2110183, MG-132, trovafloxacin, celastrol, YM-155, JNK-9L, mocetinostat, CGP-60474, mitoxantrone, lacidipine, voxtalisib, prednisone
+
+=== Top 10 OVERALL combinations ===
+            p1           p2 r_patient_p1 r_residual_p2   redundancy n_residual
+1   voxtalisib withaferin-a    0.1013609    0.12915870 -0.158380105       1578
+2  GSK-2110183 withaferin-a    0.1308169    0.12512851 -0.099727463       1578
+3  GSK-2110183    celastrol    0.1308169    0.15637859 -0.029679743       1578
+4     A-443654     suprofen    0.1579848    0.03349192 -0.185866514       1578
+5    celastrol  GSK-2110183    0.1096915    0.15983447 -0.029679743       1578
+6     A-443654      BCI-540    0.1579848    0.04986060 -0.147471114       1578
+7       JNK-9L   bruceantin    0.1077748    0.15783341 -0.025369356       1578
+8     A-443654      LCQ-908    0.1579848    0.12089854  0.001326176       1578
+9     A-443654    glycitein    0.1579848    0.04205235 -0.155654005       1578
+10    A-443654    PD-173074    0.1579848    0.03450763 -0.168906181       1578
+   residual_top_state     score
+1                  c8 0.3097097
+2                  c8 0.3058091
+3                  c8 0.3020353
+4                  c8 0.2844100
+5                  c8 0.2843658
+6                  c8 0.2815810
+7                  c8 0.2782929
+8                  c8 0.2782203
+9                  c8 0.2778642
+10                 c8 0.2769455
+
+=== Top 10 combinations with EGFR TKI as first-line (clinical anchor) ===
+             p1            p2 r_patient_p1 r_residual_p2   redundancy
+98     afatinib      A-443654   0.03610003     0.1991161 -0.006688977
+117   gefitinib      A-443654   0.00400061     0.2101191 -0.045092311
+150  trametinib  withaferin-a   0.04386899     0.1246168 -0.128204400
+192  trametinib     celastrol   0.04386899     0.1544913 -0.060731068
+317    afatinib       WZ-3105   0.03610003     0.1567446 -0.053316594
+330    afatinib        JNK-9L   0.03610003     0.1347783 -0.096032861
+780   gefitinib    bortezomib   0.00400061     0.1815754 -0.035605861
+826   gefitinib        YM-155   0.00400061     0.1433625 -0.109029692
+1012  gefitinib    bruceantin   0.00400061     0.1609088 -0.065107088
+1206 trametinib trovafloxacin   0.04386899     0.1429513 -0.013728413
+     n_residual residual_top_state     score
+98         1578                 c8 0.2385607
+117        1578                 c8 0.2366659
+150        1578                 c8 0.2325880
+192        1578                 c8 0.2287258
+317        1578                 c8 0.2195029
+330        1578                 c8 0.2188947
+780        1578                 c8 0.2033790
+826        1578                 c8 0.2018780
+1012       1578                 c8 0.1974630
+1206       1578                 c8 0.1936845
+
+# scFOCAL-R baseline v2 — Maynard 2020 EGFR-mut with TME reference
+
+- IM06 source: 23261 total cells, 1359 non-malignant lung epi reference (216,926,19,43,155), 2102 EGFR-mut tumor test
+- L1000 overlap: 960 / 961 landmark genes
+- 15 cluster states (sizes: 6,474,21,6,1,643,951)
+- EGFR TKI first-line ranks: trametinib=176; afatinib=247; cobimetinib=579; erlotinib=697; gefitinib=771
+- Stage A top single-agent (any compound): **A-443654** (score 0.1580)
+- Stage B+C: 32885 combinations scored
+  - Overall top: **voxtalisib + withaferin-a** (composite 0.3097, residual=1578)
+  - Best EGFR-TKI-anchored: **afatinib + A-443654** (composite 0.2386, residual=1578)
+
+Outputs: `experiments/baseline_maynard_tme/outputs/`

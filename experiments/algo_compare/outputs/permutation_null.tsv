@@ -1,0 +1,14 @@
+metric	value
+pool_size	13014
+obs_overlap	0
+obs_kappa	-1
+null_mean_overlap	0.07
+null_sd_overlap	0.266779255511314
+null_ci_lo_overlap	0
+null_ci_hi_overlap	1
+null_mean_kappa	2.81885397337399e-05
+null_sd_kappa	0.00891318861990059
+null_ci_lo_kappa	-0.0023105360443693
+null_ci_hi_kappa	0.0310998151571016
+z_score	-112.196457540117
+p_lower	0

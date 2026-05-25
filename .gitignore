@@ -1,0 +1,54 @@
+# ---- Private / non-public ----
+.pipeline/
+.claude/
+Submission/
+Submission_v2_GenomeMedicine/
+manuscript/
+sections/
+提供思路的文献/
+sqlite_mcp_server.db
+
+# ---- macOS noise ----
+.DS_Store
+**/.DS_Store
+
+# ---- Large intermediate artifacts (regeneratable) ----
+# scFOCAL connectivity matrices are 13–30 MB each; regenerable from L1000 + scRNA inputs
+experiments/baseline_maynard/outputs/connectivity_matrix.rds
+experiments/baseline_maynard_tme/outputs/connectivity_matrix.rds
+experiments/baseline_maynard_tme/outputs/connectivity_long.rds
+experiments/baseline_maynard_tme/outputs/connectivity_matrix_p1.rds
+experiments/cross_cohort_kim2020/outputs/*.rds
+experiments/cross_cohort_lambrechts/outputs/*.rds
+experiments/karaayvaz_tnbc/outputs/*.rds
+experiments/wu2021_tnbc_xref/outputs/*.rds
+
+# Caches and temp
+*.rds.tmp
+*.tmp
+*.cache
+*.swp
+*~
+
+# ---- R-specific ----
+.Rhistory
+.Rapp.history
+.RData
+.Ruserdata
+.Rproj.user/
+*.Rproj
+
+# ---- Raw input data (downloaded by reproduce scripts, not in repo) ----
+data/raw/
+data/external/
+
+# ---- Python (if any helper scripts) ----
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# ---- Editor / IDE ----
+.vscode/
+.idea/
