@@ -4,7 +4,7 @@
 
 Companion code for the manuscript:
 
-> Meng L.\*, Tao J.\*, Li Y.\*, Luo Y., Lei Z., Zhang D., Chen X., Liu H., Bao Y.†, Hua B.† **Residual-state modelling of single-cell drug response identifies a prognostic drug-tolerant persister programme and nominates mechanism-matched combination therapies.** Manuscript under review (2026).
+> Meng L.\*, Tao J.\*, Liu Y., Wang A., Xu W.†, Li J.† **Residual-state modelling of single-cell drug response identifies a prognostic drug-tolerant persister programme and nominates mechanism-matched combination therapies.** Manuscript under review (2026).
 >
 > \* equal contribution; † corresponding authors.
 
@@ -120,8 +120,8 @@ If you use PERSIST, please cite:
   title={Residual-state modelling of single-cell drug response identifies a prognostic
          drug-tolerant persister programme and nominates mechanism-matched
          combination therapies},
-  author={Meng, Linghan and Tao, Jingna and Li, Yue and Luo, Yue and Lei, Zehang
-          and Zhang, Di and Chen, Xin and Liu, Haixiao and Bao, Yanju and Hua, Baojin},
+  author={Meng, Linghan and Tao, Jingna and Liu, Ying and Wang, Anmei and Xu, Wei
+          and Li, Jun},
   note={Manuscript under review},
   year={2026}
 }
@@ -141,8 +141,8 @@ Data: each source dataset remains under its original license — see `REPRODUCE.
 
 ## Contact
 
-- Corresponding: **Yanju Bao**, M.D., Ph.D. — `byjtxyx@163.com`
-- Co-corresponding: **Baojin Hua**, M.D., Ph.D. — `huabaojinxs@126.com`
+- Corresponding: **Wei Xu** — e-mail as listed on the manuscript title page
+- Co-corresponding: **Jun Li** — e-mail as listed on the manuscript title page
 - Code questions: open a GitHub Issue or contact the first authors.
 
 ---
