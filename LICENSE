@@ -1,7 +1,7 @@
 MIT License
 
-Copyright (c) 2026 Linghan Meng, Jingna Tao, Yue Li, Yue Luo, Zehang Lei,
-                  Di Zhang, Xin Chen, Haixiao Liu, Yanju Bao, Baojin Hua
+Copyright (c) 2026 Linghan Meng, Jingna Tao, Ying Liu, Anmei Wang,
+                  Wei Xu, Jun Li
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -20,14 +20,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-NOTE ON DATA:
-This license applies to the SOURCE CODE in this repository only. Public
-datasets used by this analysis (Maynard 2020 NSCLC scRNA-seq, Karaayvaz 2018
-and Wu 2021 TNBC scRNA-seq, TCGA-LUAD / TCGA-BRCA bulk RNA-seq, DepMap PRISM,
-LINCS L1000) remain under their respective original licenses and terms of use.
-Users must obtain those datasets from their original sources (see README.md /
-REPRODUCE.md for access instructions) and comply with each source's data-use
-policy.
