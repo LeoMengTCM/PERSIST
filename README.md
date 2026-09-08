@@ -141,8 +141,8 @@ Data: each source dataset remains under its original license — see `REPRODUCE.
 
 ## Contact
 
-- Corresponding: **Wei Xu** — `85072423@qq.com`
-- Co-corresponding: **Jun Li** — `Lijun_8212@163.com`
+- Corresponding: **Jun Li** — `Lijun_8212@163.com`
+- Co-corresponding: **Wei Xu** — `85072423@qq.com`
 - Code questions: open a GitHub Issue or contact the first authors.
 
 ---
