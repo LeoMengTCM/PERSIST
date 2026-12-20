@@ -71,7 +71,7 @@ See `REPRODUCE.md` for exact access URLs and download instructions for each.
 │   └── make_figures.R        # main-text figures
 ├── assets/figures/           # rendered figures (PDF + PNG + TIFF)
 ├── install_deps.R            # R package installer
-├── LICENSE                   # MIT (code only)
+├── LICENSE                   # MITNC-1.0 (code only)
 ├── REPRODUCE.md              # step-by-step reproduction
 └── README.md                 # this file
 ```
@@ -133,7 +133,7 @@ PERSIST builds on **scFOCAL** (Suter *et al.* *Nat. Commun.* 2026) and the **Con
 
 ## License
 
-Code: **MIT** (see `LICENSE`).
+Code: **[MITNC-1.0](LICENSE)** (MIT + NO CLAUDE License).
 
 Data: each source dataset remains under its original license — see `REPRODUCE.md` for per-source terms.
 
